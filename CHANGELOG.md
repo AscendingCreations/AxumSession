@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ## Unreleased
 
-## 0.23.1 (24. December, 2026)
+## 0.23.2 (24. December, 2026)
 ### Changed
 - Updated the Encryption and Decryption to no longer use the depreciated functions.
 - Updated dependencies to the latest to avoid any Flaws
