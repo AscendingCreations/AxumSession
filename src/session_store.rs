@@ -92,9 +92,10 @@ where
             config,
             timers: Arc::new(RwLock::new(SessionTimers {
                 // the first expiry sweep is scheduled one lifetime from start-up
-                last_expiry_sweep: OffsetDateTime::now_utc() + Duration::hours(1),
+                last_expiry_sweep: OffsetDateTime::now_utc() + config.memory.purge_update,
                 // the first expiry sweep is scheduled one lifetime from start-up
-                last_database_expiry_sweep: OffsetDateTime::now_utc() + Duration::hours(6),
+                last_database_expiry_sweep: OffsetDateTime::now_utc()
+                    + config.database.purge_database_update,
             })),
             #[cfg(feature = "key-store")]
             filter: Arc::new(RwLock::new(filter)),
