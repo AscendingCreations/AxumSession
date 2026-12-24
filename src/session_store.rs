@@ -10,7 +10,7 @@ use fastbloom_rs::{CountingBloomFilter, FilterBuilder, Membership};
 use http::{request::Parts, StatusCode};
 use serde::Serialize;
 use std::{fmt::Debug, sync::Arc};
-use time::{Duration, OffsetDateTime};
+use time::OffsetDateTime;
 use tokio::sync::RwLock;
 
 /// Contains the main Services storage for all session's and database access for persistent Sessions.
@@ -89,7 +89,7 @@ where
         Ok(Self {
             client,
             inner: Default::default(),
-            config,
+            config: config.clone(),
             timers: Arc::new(RwLock::new(SessionTimers {
                 // the first expiry sweep is scheduled one lifetime from start-up
                 last_expiry_sweep: OffsetDateTime::now_utc() + config.memory.purge_update,
