@@ -1,5 +1,5 @@
 use axum::{routing::get, Router};
-use axum_session::{SessionConfig, SessionLayer};
+use axum_session::{Key, SessionConfig, SessionLayer};
 use axum_session_sqlx::{SessionPgSession, SessionPgSessionStore};
 use sqlx::postgres::{PgConnectOptions, PgPool, PgPoolOptions};
 use std::net::SocketAddr;
@@ -8,10 +8,12 @@ use tokio::net::TcpListener;
 #[tokio::main]
 async fn main() {
     let poll = connect_to_database().await;
-
+    let raw_bytes: [u8; 64] = [0x11; 64];
+    let key = Key::from(&raw_bytes);
     //This Defaults as normal Cookies.
     //To enable Private cookies for integrity, and authenticity please check the next Example.
     let session_config = SessionConfig::default()
+        .with_key(key.clone()).with_database_key(key)
         .with_database_initiation(true)
         .with_table_name("sessions_table");
 

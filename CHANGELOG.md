@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ## Unreleased
 
+## 0.23.1 (24. December, 2026)
+### Changed
+- Updated the Encryption and Decryption to no longer use the depreciated functions.
+- Updated dependencies to the latest to avoid any Flaws
+
+### Fixed
+- Issue where fresh startup was not following the configs Timer settings @raxosiris
+
 ## 0.23.0 (11. November, 2026)
 ### Changed
 - (Breaking) Added a Security patch to remove the requirement of Create for database permissions. Initiate will be Disabled by Default. Thank you @TERRORWOLF for noticing this.
