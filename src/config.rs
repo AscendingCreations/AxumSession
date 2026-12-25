@@ -296,6 +296,7 @@ impl SessionConfig {
     }
 
     /// Set the session's store Cookie or Header name.
+    /// If prefix_with_host is true then it will add the __Host- prefix to the name if it does not already exist.
     ///
     /// # Examples
     /// ```rust
@@ -306,7 +307,25 @@ impl SessionConfig {
     ///
     #[must_use]
     pub fn with_store_name(mut self, name: impl Into<Cow<'static, str>>) -> Self {
-        self.cookie_and_header.store_name = name.into();
+        let name: Cow<'_, str> = name.into();
+
+        #[cfg(not(feature = "rest_mode"))]
+        {
+            // if enabled we should append the host to the name if its not already there.
+            self.cookie_and_header.store_name =
+                if self.cookie_and_header.prefix_with_host && !name.contains("__Host-") {
+                    format!("__Host-{name}").into()
+                } else {
+                    // if prefix_with_host is not enabled but they manually do it thats fine too.
+                    name
+                };
+        }
+
+        #[cfg(feature = "rest_mode")]
+        {
+            self.cookie_and_header.store_name = name;
+        }
+
         self
     }
 
@@ -326,6 +345,7 @@ impl SessionConfig {
     }
 
     /// Set's the session's Cookie or Header name.
+    /// If prefix_with_host is true then it will add the __Host- prefix to the name if it does not already exist.
     ///
     /// # Examples
     /// ```rust
@@ -336,7 +356,25 @@ impl SessionConfig {
     ///
     #[must_use]
     pub fn with_session_name(mut self, name: impl Into<Cow<'static, str>>) -> Self {
-        self.cookie_and_header.session_name = name.into();
+        let name: Cow<'_, str> = name.into();
+
+        #[cfg(not(feature = "rest_mode"))]
+        {
+            // if enabled we should append the host to the name if its not already there.
+            self.cookie_and_header.session_name =
+                if self.cookie_and_header.prefix_with_host && !name.contains("__Host-") {
+                    format!("__Host-{name}").into()
+                } else {
+                    // if prefix_with_host is not enabled but they manually do it thats fine too.
+                    name
+                };
+        }
+
+        #[cfg(feature = "rest_mode")]
+        {
+            self.cookie_and_header.session_name = name;
+        }
+
         self
     }
 
@@ -707,7 +745,9 @@ impl SessionConfig {
         self
     }
 
-    /// Set's the session's prefix_with_host to either true: __Host- gets prefixed to the cookie names false: __Host- does not get prepended.
+    /// Set's the session's prefix_with_host to either true: __Host- gets prefixed to the cookie names.
+    /// false: __Host- does not get prepended and __Host- gets removed if it exists within the session or store names.
+    ///
     ///
     /// __Host- prefix: Cookies with names starting with __Host- must be set with the secure flag, must be from a secure page (HTTPS),
     /// must not have a domain specified (and therefore, are not sent to subdomains), and the path must be /.
@@ -722,6 +762,32 @@ impl SessionConfig {
     #[must_use]
     pub fn with_prefix_with_host(mut self, enable: bool) -> Self {
         self.cookie_and_header.prefix_with_host = enable;
+
+        #[cfg(not(feature = "rest_mode"))]
+        {
+            if enable && !self.cookie_and_header.session_name.contains("__Host-") {
+                self.cookie_and_header.session_name =
+                    format!("__Host-{}", self.cookie_and_header.session_name).into();
+            } else if !enable && self.cookie_and_header.session_name.contains("__Host-") {
+                self.cookie_and_header.session_name = self
+                    .cookie_and_header
+                    .session_name
+                    .replace("__Host-", "")
+                    .into()
+            }
+
+            if enable && !self.cookie_and_header.store_name.contains("__Host-") {
+                self.cookie_and_header.store_name =
+                    format!("__Host-{}", self.cookie_and_header.store_name).into();
+            } else if !enable && self.cookie_and_header.store_name.contains("__Host-") {
+                self.cookie_and_header.store_name = self
+                    .cookie_and_header
+                    .store_name
+                    .replace("__Host-", "")
+                    .into()
+            }
+        }
+
         self
     }
 

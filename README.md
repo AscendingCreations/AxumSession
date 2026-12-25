@@ -50,19 +50,20 @@ axum_session = { version = "0.22.0" }
 
 ## 📱 Cargo Feature Flags
 
-| Features                      | Description                                                                                        |
-| ----------------------------- | -------------------------------------------------------------------------------------------------- |
-| `advanced`                    | Enables functions that provide more control over sessions.                                         |
-| `rest_mode`                   | Disables cookie handling and instead only uses a header. For rest API requests and responses.      |
+| Features                      | Description                                                                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `advanced`                    | Enables functions that provide more control over sessions.                                                                      |
+| `rest_mode`                   | Disables cookie handling and instead only uses a header. For rest API requests and responses. Only use Signed Sessions here     |
 | `key-store`                   | Enables optional in-process key storage. This increases RAM usage depending on Fastbloom settings. |
 
 
-| Database Crate                                                                      | Persistent | Description                                                 |
-| ----------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------- |
-| [`axum_session_sqlx`](https://crates.io/crates/axum_session_sqlx)                   | Yes        | Sqlx session store                                          |
-| [`axum_session_surreal`](https://crates.io/crates/axum_session_surreal)             | Yes        | Surreal session store                                       |
-| [`axum_session_mongo`](https://crates.io/crates/axum_session_mongo)                 | Yes        | Mongo session store                                         |
-| [`axum_session_redispool`](https://crates.io/crates/axum_session_redispool)         | Yes        | RedisPool session store                                     |
+| Database Crate                                                                       | Persistent | Description                                                 |
+| ------------------------------------------------------------------------------------ | ---------- | ----------------------------------------------------------- |
+| [`axum_session_sqlx`](https://crates.io/crates/axum_session_sqlx)                    | Yes        | Sqlx session store                                          |
+| [`axum_session_surreal`](https://crates.io/crates/axum_session_surreal)              | Yes        | Surreal session store                                       |
+| [`axum_session_mongo`](https://crates.io/crates/axum_session_mongo)                  | Yes        | Mongo session store                                         |
+| [`axum_session_redispool`](https://crates.io/crates/axum_session_redispool)          | Yes        | RedisPool session store                                     |
+| [`axum_session_redis_bb8_pool`](https://crates.io/crates/axum_session_redis_bb8_pool)| Yes        | bb8-redis session store                                     |
 
 ## 🔎 Example Default Setup
 

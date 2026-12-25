@@ -31,23 +31,10 @@ enum NameType {
 impl NameType {
     #[inline]
     pub(crate) fn get_name(&self, config: &SessionConfig) -> String {
-        let name = match self {
+        match self {
             NameType::Data => config.cookie_and_header.session_name.to_string(),
             NameType::Store => config.cookie_and_header.store_name.to_string(),
-        };
-
-        #[cfg(not(feature = "rest_mode"))]
-        if config.cookie_and_header.prefix_with_host {
-            let mut prefixed = "__Host-".to_owned();
-            prefixed.push_str(&name);
-            prefixed
-        } else {
-            name
         }
-
-        #[allow(clippy::let_and_return)]
-        #[cfg(feature = "rest_mode")]
-        name
     }
 }
 

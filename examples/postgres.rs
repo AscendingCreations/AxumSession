@@ -13,7 +13,9 @@ async fn main() {
     //This Defaults as normal Cookies.
     //To enable Private cookies for integrity, and authenticity please check the next Example.
     let session_config = SessionConfig::default()
-        .with_key(key.clone()).with_database_key(key)
+        .with_prefix_with_host(true)
+        .with_secure(true)
+        // .with_key(key.clone()).with_database_key(key)
         .with_database_initiation(true)
         .with_table_name("sessions_table");
 

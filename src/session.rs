@@ -6,6 +6,7 @@ use fastbloom_rs::Membership;
 use http::{request::Parts, StatusCode};
 use serde::Serialize;
 use std::fmt::Debug;
+use uuid::Uuid;
 
 /// A Session Store.
 ///
@@ -51,7 +52,13 @@ where
         value: Option<String>,
     ) -> Result<(Self, bool), SessionError> {
         let (id, is_new) = match value {
-            Some(v) => (v, false),
+            Some(v) => {
+                if Uuid::parse_str(&v).is_ok() {
+                    (v, false)
+                } else {
+                    (Self::generate_id(&store).await?, true)
+                }
+            }
             None => (Self::generate_id(&store).await?, true),
         };
 

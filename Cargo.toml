@@ -128,3 +128,6 @@ name = "session_mode"
 
 [[example]]
 name = "session_null_pool"
+
+[[example]]
+name = "subdomain_attack"

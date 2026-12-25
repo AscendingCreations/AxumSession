@@ -5,7 +5,8 @@
 		}
 	],
 	"settings": {
-		"rust-analyzer.showUnlinkedFileNotification": false
+		"rust-analyzer.showUnlinkedFileNotification": false,
+		"chat.disableAIFeatures": true
 	},
 	"launch": {
 		"version": "0.2.0",
