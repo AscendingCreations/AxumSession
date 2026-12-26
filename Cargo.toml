@@ -11,7 +11,7 @@ members = [
 
 [package]
 name = "axum_session"
-version = "0.23.2"
+version = "0.23.3"
 authors = ["Andrew Wheeler <genusistimelord@gmail.com>"]
 description = "📝 Session management layer for axum that supports HTTP and Rest."
 edition = "2021"
@@ -129,5 +129,3 @@ name = "session_mode"
 [[example]]
 name = "session_null_pool"
 
-[[example]]
-name = "subdomain_attack"

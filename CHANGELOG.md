@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ## Unreleased
 
+## 0.23.3 (26. December, 2026)
+### Fixed
+- with_prefix_with_host(true) cookie Sessions would not read and get a new session created.
+- UUID could be any regular String. Added UUID Verification to prevent this.
+
 ## 0.23.2 (24. December, 2026)
 ### Changed
 - Updated the Encryption and Decryption to no longer use the depreciated functions.
